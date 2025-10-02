@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Créer un compte - AdonisJS
+    </title>
+
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link
+      href="https://fonts.bunny.net/css?family=instrument-sans:400,400i,500,500i,600,600i,700,700i"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --sand-1: #fdfdfc;
+        --sand-2: #f9f9f8;
+        --sand-3: #f1f0ef;
+        --sand-4: #e9e8e6;
+        --sand-5: #e2e1de;
+        --sand-6: #dad9d6;
+        --sand-7: #cfceca;
+        --sand-8: #bcbbb5;
+        --sand-9: #8d8d86;
+        --sand-10: #82827c;
+        --sand-11: #63635e;
+        --sand-12: #21201c;
+      }
+    </style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [ "Instrument Sans", "sans-serif" ]
+            },
+            colors: {
+              primary: {
+                DEFAULT: "#5A45FF",
+                lighter: "#a599ff"
+              },
+              sand: {
+                1: "var(--sand-1)",
+                2: "var(--sand-2)",
+                3: "var(--sand-3)",
+                4: "var(--sand-4)",
+                5: "var(--sand-5)",
+                6: "var(--sand-6)",
+                7: "var(--sand-7)",
+                8: "var(--sand-8)",
+                9: "var(--sand-9)",
+                10: "var(--sand-10)",
+                11: "var(--sand-11)",
+                12: "var(--sand-12)"
+              }
+            }
+          }
+        }
+      };
+    </script>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+  </head>
+  <body class="min-h-screen w-screen font-sans">
+    <div
+      class="fixed xl:absolute left-8 right-8 top-0 bottom-0 xl:inset-0 max-w-screen-xl mx-auto before:content-[''] before:[background:repeating-linear-gradient(0deg,var(--sand-5)_0_4px,transparent_0_8px)] before:absolute before:top-0 before:left-0 before:h-full before:w-px before:pointer-events-none after:content-[''] after:[background:repeating-linear-gradient(0deg,var(--sand-5)_0_4px,transparent_0_8px)] after:absolute after:top-0 after:right-0 after:h-full after:w-px after:pointer-events-none pointer-events-none"
+    >
+    </div>
+
+    <div class="pt-4 h-full flex flex-col relative z-10">
+      {{-- Header --}}
+      <div class="pb-8 bg-gradient-to-b from-sand-1 to-sand-2 flex justify-center items-center">
+        <div class="text-center">
+          <svg class="w-16 h-16 fill-primary mx-auto mb-4" viewBox="0 0 33 33">
+            <path
+              fill-rule="evenodd"
+              d="M0 16.333c0 13.173 3.16 16.333 16.333 16.333 13.173 0 16.333-3.16 16.333-16.333C32.666 3.16 29.506 0 16.333 0 3.16 0 0 3.16 0 16.333Zm6.586 3.393L11.71 8.083c.865-1.962 2.528-3.027 4.624-3.027 2.096 0 3.759 1.065 4.624 3.027l5.123 11.643c.233.566.432 1.297.432 1.93 0 2.893-2.029 4.923-4.923 4.923-.986 0-1.769-.252-2.561-.506-.812-.261-1.634-.526-2.695-.526-1.048 0-1.89.267-2.718.529-.801.253-1.59.503-2.538.503-2.894 0-4.923-2.03-4.923-4.924 0-.632.2-1.363.432-1.929Zm9.747-9.613-5.056 11.443c1.497-.699 3.227-1.032 5.056-1.032 1.763 0 3.56.333 4.99 1.032l-4.99-11.444Z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <h1 class="text-3xl font-bold text-sand-12 mb-2">Créer un compte</h1>
+          <p class="text-sand-11">Rejoignez-nous en quelques minutes</p>
+          
+          {{-- Liens de navigation --}}
+          <div class="mt-4 flex justify-center gap-4">
+            <a 
+              href="/" 
+              class="inline-flex items-center gap-2 text-sand-10 hover:text-primary font-medium transition-colors duration-200"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"></path>
+              </svg>
+              Accueil
+            </a>
+            <span class="text-sand-7">•</span>
+            <a 
+              href="/posts" 
+              class="text-sand-10 hover:text-primary font-medium transition-colors duration-200"
+            >
+              Posts
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {{-- Formulaire d'inscription --}}
+      <div class="max-w-lg mx-auto px-8 py-10 flex-1">
+        <div class="bg-white rounded-2xl shadow-lg border border-sand-7 p-8">
+          <form action="/signup" method="POST" class="space-y-6">
+            {{ csrfField()}}
+            
+            {{-- Nom et Prénom sur la même ligne --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {{-- Prénom --}}
+              <div>
+                <label for="firstName" class="block text-sm font-semibold text-sand-12 mb-2">
+                  Prénom <span class="text-red-500">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="firstName" 
+                  name="firstName" 
+                  required
+                  class="w-full px-4 py-3 border border-sand-6 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+                  placeholder="Jean"
+                >
+              </div>
+
+              {{-- Nom --}}
+              <div>
+                <label for="lastName" class="block text-sm font-semibold text-sand-12 mb-2">
+                  Nom <span class="text-red-500">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="lastName" 
+                  name="lastName" 
+                  required
+                  class="w-full px-4 py-3 border border-sand-6 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+                  placeholder="Dupont"
+                >
+              </div>
+            </div>
+
+            {{-- Email --}}
+            <div>
+              <label for="email" class="block text-sm font-semibold text-sand-12 mb-2">
+                Adresse email <span class="text-red-500">*</span>
+              </label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                required
+                class="w-full px-4 py-3 border border-sand-6 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+                placeholder="jean.dupont@email.com"
+              >
+              <p class="text-xs text-sand-10 mt-1">Nous ne partagerons jamais votre email</p>
+            </div>
+
+            {{-- Mot de passe --}}
+            <div>
+              <label for="password" class="block text-sm font-semibold text-sand-12 mb-2">
+                Mot de passe <span class="text-red-500">*</span>
+              </label>
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                required
+                class="w-full px-4 py-3 border border-sand-6 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+                placeholder="••••••••"
+              >
+              <p class="text-xs text-sand-10 mt-1">Minimum 8 caractères avec au moins une majuscule et un chiffre</p>
+            </div>
+
+            {{-- Confirmation mot de passe --}}
+            <div>
+              <label for="passwordConfirmation" class="block text-sm font-semibold text-sand-12 mb-2">
+                Confirmer le mot de passe <span class="text-red-500">*</span>
+              </label>
+              <input 
+                type="password" 
+                id="passwordConfirmation" 
+                name="passwordConfirmation" 
+                required
+                class="w-full px-4 py-3 border border-sand-6 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+                placeholder="••••••••"
+              >
+            </div>
+
+            {{-- Conditions d'utilisation --}}
+            <div class="flex items-start gap-3">
+              <input 
+                type="checkbox" 
+                id="terms" 
+                name="terms" 
+                required
+                class="w-4 h-4 text-primary border-sand-6 rounded focus:ring-primary focus:ring-2 mt-1"
+              >
+              <label for="terms" class="text-sm text-sand-11">
+                J'accepte les 
+                <a href="#" class="text-primary hover:text-primary-lighter transition-colors">conditions d'utilisation</a> 
+                et la 
+                <a href="#" class="text-primary hover:text-primary-lighter transition-colors">politique de confidentialité</a>
+              </label>
+            </div>
+
+            {{-- Newsletter --}}
+            <div class="flex items-start gap-3">
+              <input 
+                type="checkbox" 
+                id="newsletter" 
+                name="newsletter" 
+                class="w-4 h-4 text-primary border-sand-6 rounded focus:ring-primary focus:ring-2 mt-1"
+              >
+              <label for="newsletter" class="text-sm text-sand-11">
+                Je souhaite recevoir les dernières actualités et offres par email
+              </label>
+            </div>
+
+            {{-- Bouton d'inscription --}}
+            <button 
+              type="submit"
+              class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 focus:ring-2 focus:ring-primary focus:ring-offset-2 outline-none"
+            >
+              Créer mon compte
+            </button>
+          </form>
+
+          {{-- Lien vers connexion --}}
+          <div class="mt-6 text-center">
+            <p class="text-sm text-sand-11">
+              Vous avez déjà un compte ?
+              <a href="/login" class="text-primary hover:text-primary-lighter font-semibold transition-colors">
+                Se connecter
+              </a>
+            </p>
+          </div>
+        </div>
+
+        {{-- Avantages de l'inscription --}}
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-lg shadow-sm border border-sand-7 p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,14.5V9H13V14.5H11M11,16.5H13V18.5H11V16.5Z"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-sand-12">Avantages</h3>
+            </div>
+            <ul class="text-sm text-sand-11 space-y-2">
+              <li>• Créer et gérer vos posts</li>
+              <li>• Profil personnalisé</li>
+              <li>• Notifications en temps réel</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-sm border border-sand-7 p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9L10,17Z"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-sand-12">Sécurité</h3>
+            </div>
+            <ul class="text-sm text-sand-11 space-y-2">
+              <li>• Données chiffrées et sécurisées</li>
+              <li>• Authentification à double facteur</li>
+              <li>• Respect de votre vie privée</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {{-- Footer --}}
+      <div class="text-sm text-center [&>code]:font-medium [&>code]:text-[#a599ff] bg-sand-12 text-sand-1 relative py-3">
+        <div class="mb-2">
+          Page d'inscription - Créer un nouveau compte
+        </div>
+        <div class="text-xs text-sand-10">
+          Formulaire sans logique d'authentification • Design responsive et accessible
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

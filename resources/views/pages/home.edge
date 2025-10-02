@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Créer un nouveau post - AdonisJS
+    </title>
+
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link
+      href="https://fonts.bunny.net/css?family=instrument-sans:400,400i,500,500i,600,600i,700,700i"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --sand-1: #fdfdfc;
+        --sand-2: #f9f9f8;
+        --sand-3: #f1f0ef;
+        --sand-4: #e9e8e6;
+        --sand-5: #e2e1de;
+        --sand-6: #dad9d6;
+        --sand-7: #cfceca;
+        --sand-8: #bcbbb5;
+        --sand-9: #8d8d86;
+        --sand-10: #82827c;
+        --sand-11: #63635e;
+        --sand-12: #21201c;
+      }
+    </style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [ "Instrument Sans", "sans-serif" ]
+            },
+            colors: {
+              primary: {
+                DEFAULT: "#5A45FF",
+                lighter: "#a599ff"
+              },
+              sand: {
+                1: "var(--sand-1)",
+                2: "var(--sand-2)",
+                3: "var(--sand-3)",
+                4: "var(--sand-4)",
+                5: "var(--sand-5)",
+                6: "var(--sand-6)",
+                7: "var(--sand-7)",
+                8: "var(--sand-8)",
+                9: "var(--sand-9)",
+                10: "var(--sand-10)",
+                11: "var(--sand-11)",
+                12: "var(--sand-12)"
+              }
+            }
+          }
+        }
+      };
+    </script>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('dumper')
+
+
+
+  
+  </head>
+  <body class="min-h-screen w-screen font-sans">
+    <div
+      class="fixed xl:absolute left-8 right-8 top-0 bottom-0 xl:inset-0 max-w-screen-xl mx-auto before:content-[''] before:[background:repeating-linear-gradient(0deg,var(--sand-5)_0_4px,transparent_0_8px)] before:absolute before:top-0 before:left-0 before:h-full before:w-px before:pointer-events-none after:content-[''] after:[background:repeating-linear-gradient(0deg,var(--sand-5)_0_4px,transparent_0_8px)] after:absolute after:top-0 after:right-0 after:h-full after:w-px after:pointer-events-none pointer-events-none"
+    >
+    </div>
+
+    <div class="pt-4 h-full flex flex-col relative z-10">
+      {{-- Header --}}
+      <div class="pb-8 bg-gradient-to-b from-sand-1 to-sand-2 flex justify-center items-center">
+        <div class="text-center">
+          <svg class="w-16 h-16 fill-primary mx-auto mb-4" viewBox="0 0 33 33">
+            <path
+              fill-rule="evenodd"
+              d="M0 16.333c0 13.173 3.16 16.333 16.333 16.333 13.173 0 16.333-3.16 16.333-16.333C32.666 3.16 29.506 0 16.333 0 3.16 0 0 3.16 0 16.333Zm6.586 3.393L11.71 8.083c.865-1.962 2.528-3.027 4.624-3.027 2.096 0 3.759 1.065 4.624 3.027l5.123 11.643c.233.566.432 1.297.432 1.93 0 2.893-2.029 4.923-4.923 4.923-.986 0-1.769-.252-2.561-.506-.812-.261-1.634-.526-2.695-.526-1.048 0-1.89.267-2.718.529-.801.253-1.59.503-2.538.503-2.894 0-4.923-2.03-4.923-4.924 0-.632.2-1.363.432-1.929Zm9.747-9.613-5.056 11.443c1.497-.699 3.227-1.032 5.056-1.032 1.763 0 3.56.333 4.99 1.032l-4.99-11.444Z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <h1 class="text-3xl font-bold text-sand-12 mb-2">Créer un nouveau post</h1>
+          <p class="text-sand-11">Remplissez le formulaire ci-dessous pour créer votre post</p>
+          
+          {{-- Lien vers la liste des posts --}}
+          <div class="mt-4 flex justify-center gap-4">
+            <a 
+              href="/posts" 
+              class="inline-flex items-center gap-2 text-primary hover:text-primary-lighter font-medium transition-colors duration-200"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+              </svg>
+              Voir tous les posts
+            </a>
+            <span class="text-sand-7">•</span>
+            <a 
+              href="/login" 
+              class="text-sand-10 hover:text-primary font-medium transition-colors duration-200"
+            >
+              Connexion
+            </a>
+            <span class="text-sand-7">•</span>
+            <a 
+              href="/signup" 
+              class="text-sand-10 hover:text-primary font-medium transition-colors duration-200"
+            >
+              Inscription
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {{-- Formulaire de création de post --}}
+      <div class="max-w-2xl mx-auto px-8 py-10">
+        <div class="bg-white rounded-2xl shadow-lg border border-sand-7 p-8">
+          <form action="/posts" method="POST" class="space-y-6">
+            {{ csrfField()}}
+            {{-- Titre --}}
+            <div>
+              <label for="title" class="block text-sm font-semibold text-sand-12 mb-2">
+                Titre du post <span class="text-red-500">*</span>
+              </label>
+              @inputError('title')
+                @each(message in $messages)
+                  <p>{{ message}}</p>                  
+                @end
+              @end
+              <input 
+                type="text" 
+                id="title" 
+                name="title" 
+                required
+                                class="w-full px-4 py-3 border border-sand-6 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+                placeholder="Saisissez le titre de votre post (minimum 6 caractères)"
+              >
+              <p class="text-xs text-sand-10 mt-1">Le titre doit contenir au moins 6 caractères</p>
+            </div>
+
+            {{-- Slug --}}
+            <div>
+              <label for="slug" class="block text-sm font-semibold text-sand-12 mb-2">
+                Slug (URL) <span class="text-red-500">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="slug" 
+                name="slug" 
+                required
+                class="w-full px-4 py-3 border border-sand-6 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors"
+                placeholder="mon-super-post"
+              >
+              <p class="text-xs text-sand-10 mt-1">Le slug sera utilisé dans l'URL de votre post</p>
+            </div>
+
+            {{-- Description --}}
+            <div>
+              <label for="description" class="block text-sm font-semibold text-sand-12 mb-2">
+                Description <span class="text-red-500">*</span>
+              </label>
+              <textarea 
+                id="description" 
+                name="description" 
+                required
+                rows="6"
+                class="w-full px-4 py-3 border border-sand-6 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-colors resize-vertical"
+                placeholder="Décrivez votre post..."
+              ></textarea>
+              <p class="text-xs text-sand-10 mt-1">Donnez une description détaillée de votre post</p>
+            </div>
+
+            {{-- Boutons --}}
+            <div class="flex gap-4 pt-4">
+              <button 
+                type="submit"
+                class="flex-1 bg-primary hover:bg-primary/90 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 focus:ring-2 focus:ring-primary focus:ring-offset-2 outline-none"
+              >
+                Créer le post
+              </button>
+              <button 
+                type="reset"
+                class="px-6 py-3 border border-sand-6 text-sand-11 hover:bg-sand-2 font-semibold rounded-lg transition-colors duration-200 focus:ring-2 focus:ring-sand-8 focus:ring-offset-2 outline-none"
+              >
+                Réinitialiser
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {{-- Aide et informations --}}
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-lg shadow-sm border border-sand-7 p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-1 15h2v-6h-2v6Z"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-sand-12">Conseils</h3>
+            </div>
+            <ul class="text-sm text-sand-11 space-y-2">
+              <li>• Utilisez un titre accrocheur et descriptif</li>
+              <li>• Le slug doit être unique et sans espaces</li>
+              <li>• Rédigez une description claire et engageante</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-sm border border-sand-7 p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center">
+                <svg class="w-4 h-4 fill-primary" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-sand-12">Validation</h3>
+            </div>
+            <ul class="text-sm text-sand-11 space-y-2">
+              <li>• Titre : minimum 6 caractères</li>
+              <li>• Slug : requis, sera nettoyé automatiquement</li>
+              <li>• Description : requis, sera échappée pour la sécurité</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="text-sm text-center [&>code]:font-medium [&>code]:text-[#a599ff] bg-sand-12 text-sand-1 relative py-2"
+      >
+        Formulaire de création de post utilisant le validator <code>createPostValidator</code> défini dans <code>app/validators/post.ts</code>
+      </div>
+    </div>
+  </body>
+</html>
