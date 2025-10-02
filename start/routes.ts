@@ -27,5 +27,4 @@ router.on('/signup').render('pages/signup')
 router.post('posts', [PostsController, 'store'])
 router.put('posts/:id', [PostsController, 'update'])
 
-// Auth Routes
-router.post('/signup', [SessionController, 'signUp'])
+
