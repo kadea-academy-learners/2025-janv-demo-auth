@@ -30,7 +30,9 @@
       }
     </style>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com">
+
+    </script>
 
     <script>
       tailwind.config = {
@@ -83,8 +85,12 @@
               clip-rule="evenodd"
             />
           </svg>
-          <h1 class="text-3xl font-bold text-sand-12 mb-2">Liste des posts</h1>
-          <p class="text-sand-11">Découvrez tous les posts publiés</p>
+          <h1 class="text-3xl font-bold text-sand-12 mb-2">
+            Liste des posts
+          </h1>
+          <p class="text-sand-11">
+            Découvrez tous les posts publiés
+          </p>
         </div>
       </div>
 
@@ -116,7 +122,9 @@
         @if(posts.length > 0)
           <div class="space-y-6">
             @each(post in posts)
-              <article class="bg-white rounded-2xl shadow-lg border border-sand-7 p-8 hover:shadow-xl transition-shadow duration-300">
+              <article
+                class="bg-white rounded-2xl shadow-lg border border-sand-7 p-8 hover:shadow-xl transition-shadow duration-300"
+              >
                 <div class="flex flex-col space-y-4">
                   {{-- En-tête du post --}}
                   <div class="flex items-start justify-between">
@@ -127,13 +135,23 @@
                       <div class="flex items-center gap-4 text-sm text-sand-10">
                         <span class="flex items-center gap-1">
                           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+                            <path
+                              fill-rule="evenodd"
+                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                              clip-rule="evenodd"
+                            />
+
                           </svg>
                           {{ post.createdAt.toFormat('dd/MM/yyyy à HH:mm') }}
                         </span>
                         <span class="flex items-center gap-1">
                           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"></path>
+                            <path
+                              fill-rule="evenodd"
+                              d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z"
+                              clip-rule="evenodd"
+                            />
+
                           </svg>
                           <code class="bg-sand-3 px-2 py-1 rounded text-xs">{{ post.slug }}</code>
                         </span>
@@ -162,13 +180,22 @@
                     <div class="flex gap-2">
                       <button class="text-sm text-sand-10 hover:text-sand-12 transition-colors" title="Modifier">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
+                          <path
+                            d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"
+                          />
+
                         </svg>
                       </button>
                       <button class="text-sm text-sand-10 hover:text-red-600 transition-colors" title="Supprimer">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                          <path fill-rule="evenodd" d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" clip-rule="evenodd"></path>
-                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414L7.586 12l-1.293 1.293a1 1 0 101.414 1.414L9 13.414l1.293 1.293a1 1 0 001.414-1.414L10.414 12l1.293-1.293z" clip-rule="evenodd"></path>
+                          <path fill-rule="evenodd" d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" clip-rule="evenodd" />
+
+                          <path
+                            fill-rule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414L7.586 12l-1.293 1.293a1 1 0 101.414 1.414L9 13.414l1.293 1.293a1 1 0 001.414-1.414L10.414 12l1.293-1.293z"
+                            clip-rule="evenodd"
+                          />
+
                         </svg>
                       </button>
                     </div>
@@ -183,34 +210,52 @@
             <div class="bg-white rounded-2xl shadow-lg border border-sand-7 p-12 max-w-md mx-auto">
               <div class="w-16 h-16 bg-sand-4 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg class="w-8 h-8 text-sand-8" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm3 1h6v4H7V5zm8 8v2a1 1 0 01-1 1H6a1 1 0 01-1-1v-2h8z" clip-rule="evenodd"></path>
+                  <path
+                    fill-rule="evenodd"
+                    d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm3 1h6v4H7V5zm8 8v2a1 1 0 01-1 1H6a1 1 0 01-1-1v-2h8z"
+                    clip-rule="evenodd"
+                  />
+
                 </svg>
               </div>
-              <h3 class="text-lg font-semibold text-sand-12 mb-2">Aucun post trouvé</h3>
+              <h3 class="text-lg font-semibold text-sand-12 mb-2">
+                Aucun post trouvé
+              </h3>
               <p class="text-sand-11 mb-6">
                 Il n'y a encore aucun post publié. Commencez par créer votre premier post !
               </p>
-              <a 
-                href="/" 
+              <a
+                href="/"
                 class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
               >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                    clip-rule="evenodd"
+                  />
+
                 </svg>
                 Créer mon premier post
               </a>
             </div>
           </div>
         @endif
+        <a
+          href="/logout"
+          class="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
+        >Déconnexion</a>
       </div>
 
       {{-- Footer avec informations --}}
-      <div class="text-sm text-center [&>code]:font-medium [&>code]:text-[#a599ff] bg-sand-12 text-sand-1 relative py-3">
+      <div
+        class="text-sm text-center [&>code]:font-medium [&>code]:text-[#a599ff] bg-sand-12 text-sand-1 relative py-3"
+      >
         <div class="mb-2">
           Posts récupérés depuis la base de données via le modèle <code>Post</code>
         </div>
         <div class="text-xs text-sand-10">
-          Utilisation du contrôleur <code>PostsController.index()</code> et de la vue <code>pages/posts.edge</code>
+          Utilisation du contrôleur <code>PostsController.index()</code>et de la vue <code>pages/posts.edge</code>
         </div>
       </div>
     </div>
